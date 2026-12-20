@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+/* Tailwind v4 scans these for class names */
+@source "../*.php";
+
+/* ------------------------------------------------------------------
+   Design tokens
+   Breakpoints (Tailwind defaults match the brief):
+     base = 390px mobile · md = 768px tablet · xl = 1280px desktop
+------------------------------------------------------------------- */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+  --font-display: ui-serif, "Iowan Old Style", Georgia, "Hiragino Mincho ProN",
+    "Noto Serif JP", serif;
+
+  /* 1 neutral background, 1 surface tint, high-contrast text, 1 accent */
+  --color-cream: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-surface-2: #f1efea;
+  --color-ink: #1c1917;        /* 16.6:1 on surface */
+  --color-ink-muted: #57534e;  /*  7.6:1 on surface */
+  --color-line: #e7e5e4;
+  --color-accent: #0f766e;     /*  5.5:1 with white text */
+  --color-accent-strong: #115e59;
+  --color-accent-soft: #e0f2f1;
+  --color-focus: #1d4ed8;
+
+  /* semantic states (all >= 4.5:1 on white) */
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fef2f2;
+
+  /* aliases used by menu.php */
+  --color-bg: var(--color-cream);
+  --color-muted: var(--color-ink-muted);
+  --color-error: var(--color-danger);
+  --color-error-soft: var(--color-danger-soft);
+
+  /* Fluid type scale */
+  --text-h1: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
+  --text-h1--line-height: 1.15;
+  --text-h2: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-h2--line-height: 1.35;
+
+  /* Soft elevation */
+  --shadow-soft: 0 2px 4px rgb(28 25 23 / 0.05), 0 12px 24px rgb(28 25 23 / 0.08);
+  --shadow-card: 0 1px 2px rgb(28 25 23 / 0.04), 0 2px 8px rgb(28 25 23 / 0.04);
+  --shadow-card-hover: 0 2px 4px rgb(28 25 23 / 0.05), 0 12px 24px rgb(28 25 23 / 0.08);
+  --shadow-toast: 0 8px 24px rgb(28 25 23 / 0.22);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;      /* 16px+ on mobile */
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;     /* never scroll sideways */
+  }
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+  a, button { touch-action: manipulation; }
+
+  /* One visible focus ring everywhere, offset so it reads on filled buttons too */
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  :focus:not(:focus-visible) { outline: none; }
+}
+
+@layer components {
+  /* Loading skeleton shimmer */
+  .media { background-color: var(--color-cream); }
+
+  /* Shared components (index.php) */
+  .icon-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 2.75rem; height: 2.75rem; border-radius: 0.75rem;
+    color: var(--color-ink); transition: background-color .15s;
+  }
+  .icon-btn:hover { background: var(--color-surface-2); }
+
+  .nav-pill {
+    display: inline-flex; align-items: center; min-height: 2.75rem;
+    padding: 0 1rem; border-radius: 0.75rem;
+    font-size: 0.875rem; font-weight: 600; color: var(--color-ink-muted);
+    transition: background-color .15s, color .15s;
+  }
+  .nav-pill:hover { background: var(--color-surface-2); color: var(--color-ink); }
+  .nav-pill-active, .nav-pill-active:hover { background: var(--color-accent-soft); color: var(--color-accent-strong); }
+
+  .chip {
+    display: inline-flex; flex-shrink: 0; align-items: center; min-height: 2.5rem;
+    padding: 0 1rem; border-radius: 9999px; border: 1px solid var(--color-line);
+    background: var(--color-surface); font-size: 0.875rem; font-weight: 600;
+    color: var(--color-ink-muted); white-space: nowrap;
+    transition: background-color .15s, color .15s;
+  }
+  .chip:hover { background: var(--color-surface-2); color: var(--color-ink); }
+  .chip-active, .chip-active:hover { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+
+  .btn-primary {
+    display: inline-flex; width: 100%; min-height: 3rem; align-items: center; justify-content: center;
+    padding: 0 1rem; border-radius: 0.75rem; background: var(--color-accent); color: #fff;
+    font-size: 0.875rem; font-weight: 600;
+    transition: background-color .15s, transform .1s;
+  }
+  .btn-primary:hover { background: var(--color-accent-strong); }
+  .btn-primary:active { transform: scale(.98); }
+  .btn-primary:disabled { background: var(--color-line); color: var(--color-ink-muted); cursor: not-allowed; transform: none; }
+  .skeleton {
+    background-color: var(--color-line);
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(255 255 255 / 0.7) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+
+  /* Bottom-sheet drawer built on <dialog>: native focus trap + Escape to close */
+  dialog.sheet {
+    margin: auto 0 0 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: min(85dvh, 36rem);
+    padding: 0;
+    border: 0;
+    border-radius: 1rem 1rem 0 0;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    box-shadow: 0 -12px 32px rgb(28 25 23 / 0.18);
+  }
+  dialog.sheet[open] { animation: sheet-in 0.22s ease-out; }
+  dialog.sheet::backdrop { background: rgb(28 25 23 / 0.5); }
+  dialog.sheet[open]::backdrop { animation: fade-in 0.22s ease-out; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@keyframes sheet-in {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
